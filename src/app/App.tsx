@@ -1,9 +1,5 @@
-function App() {
-  return (
-    <>
-      <h1>Hello World!</h1>
-    </>
-  );
-}
+import { MoviePage } from "@/app/movie/page";
 
-export default App;
+export function App() {
+  return <MoviePage />;
+}
