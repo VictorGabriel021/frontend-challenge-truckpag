@@ -48,5 +48,8 @@
   "addedToFavorites": "Added to favorites",
   "removedFromFavorites": "Removed from favorites",
   "hasBeenUpdated": "has been updated",
-  "notedUpdated": "Notes updated"
+  "notedUpdated": "Notes updated",
+  "noResults": "No movies found matching",
+  "errorLoadMovies": "Error loading movies",
+  "noResultsFor": "No results for"
 }

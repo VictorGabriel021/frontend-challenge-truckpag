@@ -48,5 +48,8 @@
   "addedToFavorites": "Adicionado aos favoritos",
   "removedFromFavorites": "Removido dos favoritos",
   "hasBeenUpdated": "foi atualizado",
-  "notedUpdated": "Anotações atualizadas"
+  "notedUpdated": "Anotações atualizadas",
+  "noResults": "Nenhum filme encontrado correspondendo a",
+  "errorLoadMovies": "Erro ao carregar filmes",
+  "noResultsFor": "Nenhum resultado para"
 }

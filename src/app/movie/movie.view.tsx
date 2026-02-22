@@ -1,26 +1,48 @@
-import { Movie } from "./movie.model";
-
-import { Title, Description } from "./movie.css";
-
 import { useTranslation } from "react-i18next";
 
-export function MovieView({ movies }: { movies: Movie[] | undefined }) {
+import { Movie } from "./movie.model";
+
+import {
+  Container,
+  Title,
+  Description,
+  TitleError,
+  NotFoundText,
+} from "./movie.css";
+
+import { LoadingScreen } from "@/components/ui/LoadingScreen";
+
+import { MovieFilters, MovieCard } from "./components";
+
+import { useMovieFilters } from "./hooks/useMovieFilters";
+
+interface MovieViewProps {
+  movies: Movie[] | undefined;
+  isLoading: boolean;
+  isError: boolean;
+}
+
+export function MovieView({ movies, isLoading, isError }: MovieViewProps) {
   const { t } = useTranslation();
+  const filters = useMovieFilters(movies);
+
+  if (isLoading) return <LoadingScreen />;
+  if (isError) return <TitleError>{t("errorLoadMovies")}</TitleError>;
 
   return (
-    <div style={{ padding: "2rem", color: "white" }}>
+    <Container>
       <Title>{t("title")}</Title>
       <Description>{t("description")}</Description>
-      <ul>
-        {movies?.map((movie) => (
-          <li key={movie.id}>
-            <h2>{movie.title}</h2>
-            <p>
-              {movie.release_date} | {movie.running_time} min
-            </p>
-          </li>
-        ))}
-      </ul>
-    </div>
+
+      <MovieFilters {...filters} />
+
+      {filters.filteredMovies.length === 0 && (
+        <NotFoundText>
+          {t("noResultsFor")} "{filters.search}"
+        </NotFoundText>
+      )}
+
+      <MovieCard movies={filters.filteredMovies} />
+    </Container>
   );
 }

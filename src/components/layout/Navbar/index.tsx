@@ -1,17 +1,17 @@
 import { ThemeToggle } from "../ThemeToggle";
 import { LanguageSwitcher } from "../LanguageSwitcher";
 
-import { NavCustom } from "./styles";
+import { Container, HeaderCustom } from "./styles";
 
 export function Navbar() {
   return (
-    <NavCustom>
+    <HeaderCustom>
       <h1>TruckPag</h1>
 
-      <div>
+      <Container>
         <LanguageSwitcher />
         <ThemeToggle />
-      </div>
-    </NavCustom>
+      </Container>
+    </HeaderCustom>
   );
 }
