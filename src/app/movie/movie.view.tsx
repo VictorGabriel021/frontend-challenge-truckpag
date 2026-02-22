@@ -8,6 +8,7 @@ import {
   Description,
   TitleError,
   NotFoundText,
+  CardsContainer,
 } from "./movie.css";
 
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
@@ -42,7 +43,13 @@ export function MovieView({ movies, isLoading, isError }: MovieViewProps) {
         </NotFoundText>
       )}
 
-      <MovieCard movies={filters.filteredMovies} />
+      {filters.filteredMovies.length > 0 && (
+        <CardsContainer>
+          {filters.filteredMovies.map((movie) => (
+            <MovieCard key={movie.id} movies={movie} />
+          ))}
+        </CardsContainer>
+      )}
     </Container>
   );
 }

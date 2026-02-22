@@ -14,7 +14,7 @@ import {
   Button,
 } from "@/components/ui";
 
-import { ActiveFilter, SortOption } from "../movie.type";
+import { ActiveFilter, SortOption } from "../../movie.type";
 
 import {
   ContainerFilters,
@@ -22,7 +22,7 @@ import {
   ContentFiltersButtons,
   MovieFiltersActivesContainer,
   MovieFiltersActivesContent,
-} from "../movie.css";
+} from "./styles";
 
 interface Props {
   search: string;
