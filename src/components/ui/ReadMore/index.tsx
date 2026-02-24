@@ -7,13 +7,22 @@ import { Description, ReadMoreContainer, Container } from "./styles";
 
 import { useTranslation } from "react-i18next";
 
-export function ReadMore({ text }: { text: string }) {
+import { Highlight } from "../Highlight";
+
+interface IReadMoreProps {
+  text: string;
+  search: string;
+}
+
+export function ReadMore({ text, search }: IReadMoreProps) {
   const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
 
   return (
     <Container>
-      <Description expanded={expanded}>{text}</Description>
+      <Description $expanded={`${expanded}`}>
+        <Highlight text={text} search={search} />
+      </Description>
 
       <ReadMoreContainer onClick={() => setExpanded(!expanded)}>
         {expanded ? (

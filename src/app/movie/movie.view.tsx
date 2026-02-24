@@ -46,7 +46,7 @@ export function MovieView({ movies, isLoading, isError }: MovieViewProps) {
       {filters.filteredMovies.length > 0 && (
         <CardsContainer>
           {filters.filteredMovies.map((movie) => (
-            <MovieCard key={movie.id} movies={movie} />
+            <MovieCard key={movie.id} movies={movie} search={filters.search} />
           ))}
         </CardsContainer>
       )}

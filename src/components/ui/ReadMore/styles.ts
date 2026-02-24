@@ -4,9 +4,9 @@ export const Container = styled.div`
   margin-bottom: 8px;
 `;
 
-export const Description = styled.p<{ expanded: boolean }>`
-  ${({ expanded }) =>
-    !expanded &&
+export const Description = styled.p<{ $expanded: string }>`
+  ${({ $expanded }) =>
+    $expanded === "false" &&
     `
     display: -webkit-box;
     -webkit-line-clamp: 3;

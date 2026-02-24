@@ -63,21 +63,20 @@ export const RatingRow = styled.div`
   margin-bottom: 8px;
 `;
 
-export const Star = styled.span`
-  font-size: 14px;
-  margin-right: 4px;
-`;
-
-export const Rating = styled.span`
+export const RatingSpan = styled.span`
   font-size: 0.75rem;
   font-weight: 500;
+  margin-left: 5px;
 `;
 
 export const NotRated = styled.span`
   font-size: 0.75rem;
   opacity: 0.7;
-  margin-left: auto;
   font-style: italic;
+`;
+
+export const RatedContainer = styled.div`
+  margin-left: auto;
 `;
 
 export const Info = styled.div`
