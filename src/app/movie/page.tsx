@@ -1,4 +1,4 @@
-import { useMovies } from "./hooks/userMovies";
+import { useMovies } from "./hooks/useMovies";
 
 import { MovieView } from "./movie.view";
 

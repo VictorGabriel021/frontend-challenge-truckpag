@@ -9,6 +9,7 @@
   "notes": "Notes",
   "withNotes": "With notes",
   "rating": "Rating",
+  "deleteNotes": "Delete Notes",
   "addNotes": "Add Notes",
   "editNotes": "Edit Notes",
   "yourNotes": "Your Notes",
@@ -54,5 +55,7 @@
   "errorLoadMovies": "Error loading movies",
   "noResultsFor": "No results for",
   "yourNotesPlaceholder": "Write your thoughts about this movie...",
-  "noteRated": "Note rated"
+  "noteRated": "Note rated",
+  "deleteNoteTitle": "Delete note?",
+  "deleteNoteMessage": "This will remove your note and rating permanently."
 }

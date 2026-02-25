@@ -27,6 +27,7 @@ import {
 
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import NoteIcon from "@mui/icons-material/Note";
+import DeleteIcon from "@mui/icons-material/Delete";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import GradeIcon from "@mui/icons-material/Grade";
 
@@ -47,13 +48,12 @@ interface MovieCardProps {
 
 export function MovieCard({ movies, search }: MovieCardProps) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
-
   const movieState = useMovieStore((s) => s.movies[movies.id]);
-  const toggleFavorite = useMovieStore((s) => s.toggleFavorite);
-  const toggleWatched = useMovieStore((s) => s.toggleWatched);
-  const saveNote = useMovieStore((s) => s.saveNote);
+  const { toggleFavorite, toggleWatched, deleteNote, saveNote } =
+    useMovieStore();
 
+  const [open, setOpen] = useState(false);
+  const [openDelete, setOpenDelete] = useState(false);
   const [note, setNote] = useState(movieState?.note ?? "");
   const [rating, setRating] = useState(movieState?.rating ?? 1);
   const isEditingNote = !!movieState?.note;
@@ -63,6 +63,13 @@ export function MovieCard({ movies, search }: MovieCardProps) {
     setOpen(false);
 
     showToast(t("notedSaved"), "success");
+  }
+
+  function handleDeleteNote() {
+    setRating(1);
+    setNote("");
+    deleteNote(movies?.id);
+    setOpenDelete(false);
   }
 
   function formatMinutes(min: number) {
@@ -89,6 +96,22 @@ export function MovieCard({ movies, search }: MovieCardProps) {
     toggleWatched(movies.id);
   }
 
+  const DialogDeleteDote = () => {
+    return (
+      <DialogSlide.Root open={openDelete} onClose={() => setOpenDelete(false)}>
+        <DialogSlide.Title>{t("deleteNoteTitle")}</DialogSlide.Title>
+        <DialogSlide.Content>{t("deleteNoteMessage")}</DialogSlide.Content>
+
+        <DialogSlide.Actions>
+          <Button.Root onClick={() => setOpenDelete(false)}>Cancel</Button.Root>
+          <Button.Root color="danger" onClick={() => handleDeleteNote()}>
+            Delete
+          </Button.Root>
+        </DialogSlide.Actions>
+      </DialogSlide.Root>
+    );
+  };
+
   const DialogUpdateNote = () => {
     return (
       <DialogSlide.Root open={open} onClose={() => setOpen(false)}>
@@ -114,7 +137,7 @@ export function MovieCard({ movies, search }: MovieCardProps) {
           <Button.Root color="danger" onClick={() => setOpen(false)}>
             {t("cancel")}
           </Button.Root>
-          <Button.Root onClick={handleSave} disabled={!note.trim()}>
+          <Button.Root onClick={handleSave} disabled={!note?.trim()}>
             {t("saveNotes")}
           </Button.Root>
         </DialogSlide.Actions>
@@ -125,6 +148,7 @@ export function MovieCard({ movies, search }: MovieCardProps) {
   return (
     <Card>
       {DialogUpdateNote()}
+      {DialogDeleteDote()}
 
       {movieState?.favorite && (
         <MarkedFavorite>
@@ -174,8 +198,12 @@ export function MovieCard({ movies, search }: MovieCardProps) {
 
           <RatedContainer>
             {movieState?.rating > 0 &&
-              [...Array(movieState?.rating)].map(() => (
-                <GradeIcon color="warning" fontSize="small" />
+              [...Array(movieState?.rating)].map((_, index) => (
+                <GradeIcon
+                  key={`GradeIcon ${index}`}
+                  color="warning"
+                  fontSize="small"
+                />
               ))}
             {movieState?.rating === 0 && <NotRated>{t("notRated")}</NotRated>}
           </RatedContainer>
@@ -232,8 +260,23 @@ export function MovieCard({ movies, search }: MovieCardProps) {
           <Button.Icon>
             <NoteIcon />
           </Button.Icon>
-          <Button.Text>{t("addNotes")}</Button.Text>
+          <Button.Text>
+            {isEditingNote ? t("editNotes") : t("addNotes")}
+          </Button.Text>
         </Button.Root>
+
+        {isEditingNote && (
+          <Button.Root
+            variant="contained"
+            color="danger"
+            onClick={() => setOpenDelete(true)}
+          >
+            <Button.Icon>
+              <DeleteIcon />
+            </Button.Icon>
+            <Button.Text>{t("deleteNotes")}</Button.Text>
+          </Button.Root>
+        )}
       </Actions>
     </Card>
   );

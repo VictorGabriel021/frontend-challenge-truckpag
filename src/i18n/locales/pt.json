@@ -9,6 +9,7 @@
   "notes": "Anotações",
   "withNotes": "Com anotações",
   "rating": "Avaliação",
+  "deleteNotes": "Deletar Anotação",
   "addNotes": "Adicionar Anotações",
   "editNotes": "Editar Anotações",
   "yourNotes": "Suas Anotações",
@@ -54,5 +55,7 @@
   "errorLoadMovies": "Erro ao carregar filmes",
   "noResultsFor": "Nenhum resultado para",
   "yourNotesPlaceholder": "Escreva seus pensamentos sobre este filme...",
-  "noteRated": "Não classificado"
+  "noteRated": "Não classificado",
+  "deleteNoteTitle": "Deletar nota?",
+  "deleteNoteMessage": "Isso removerá sua nota e avaliação permanentemente."
 }

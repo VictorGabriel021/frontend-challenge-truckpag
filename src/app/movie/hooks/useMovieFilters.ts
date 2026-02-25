@@ -12,7 +12,7 @@ export function useMovieFilters(movies?: Movie[]) {
   const [checked, setChecked] = useState(false);
   const [sort, setSort] = useState<SortOption>("default");
 
-  const userMovies = useMovieStore((s) => s.movies);
+  const useMovies = useMovieStore((s) => s.movies);
 
   function toggleFilter(filter: ActiveFilter) {
     setFilters((prev) =>
@@ -47,19 +47,19 @@ export function useMovieFilters(movies?: Movie[]) {
     }
 
     if (filters.includes("favorites")) {
-      list = list.filter((m) => userMovies[m.id]?.favorite);
+      list = list.filter((m) => useMovies[m.id]?.favorite);
     }
 
     if (filters.includes("watched")) {
-      list = list.filter((m) => userMovies[m.id]?.watched);
+      list = list.filter((m) => useMovies[m.id]?.watched);
     }
 
     if (filters.includes("withNotes")) {
-      list = list.filter((m) => !!userMovies[m.id]?.note);
+      list = list.filter((m) => !!useMovies[m.id]?.note);
     }
 
     if (filters.includes("rating")) {
-      list = list.filter((m) => (userMovies[m.id]?.rating ?? 0) > 0);
+      list = list.filter((m) => (useMovies[m.id]?.rating ?? 0) > 0);
     }
 
     return [...list].sort((a, b) => {
@@ -83,7 +83,7 @@ export function useMovieFilters(movies?: Movie[]) {
           return 0;
       }
     });
-  }, [movies, search, checked, sort, filters, userMovies]);
+  }, [movies, search, checked, sort, filters, useMovies]);
 
   return {
     filters,

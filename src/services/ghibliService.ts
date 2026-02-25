@@ -1,10 +1,8 @@
-import axios from "axios";
-
 import { Movie } from "@/app/movie/movie.model";
 
-const API_URL = "https://ghibliapi.vercel.app/films";
+import { apiClient } from "@/infrastructure/http/axiosClient";
 
 export async function fetchMovies(): Promise<Movie[]> {
-  const { data } = await axios.get<Movie[]>(API_URL);
+  const { data } = await apiClient.get("/films");
   return data;
 }

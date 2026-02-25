@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-export interface MovieUserData {
+export interface MovieData {
   watched: boolean;
   favorite: boolean;
   note: string;
@@ -9,10 +9,11 @@ export interface MovieUserData {
 }
 
 interface MovieStore {
-  movies: Record<string, MovieUserData>;
+  movies: Record<string, MovieData>;
   toggleWatched: (id: string) => void;
   toggleFavorite: (id: string) => void;
   saveNote: (id: string, note: string, rating: number) => void;
+  deleteNote: (id: string) => void;
 }
 
 export const useMovieStore = create<MovieStore>()(
@@ -47,6 +48,14 @@ export const useMovieStore = create<MovieStore>()(
           movies: {
             ...state.movies,
             [id]: { ...state.movies[id], note, rating },
+          },
+        })),
+
+      deleteNote: (id) =>
+        set((state) => ({
+          movies: {
+            ...state.movies,
+            [id]: { ...state.movies[id], note: null, rating: null },
           },
         })),
     }),
