@@ -9,6 +9,7 @@
   "notes": "Notes",
   "withNotes": "With notes",
   "rating": "Rating",
+  "deleteNotes": "Delete Notes",
   "addNotes": "Add Notes",
   "editNotes": "Edit Notes",
   "yourNotes": "Your Notes",
@@ -39,6 +40,7 @@
   "readMore": "Read More",
   "showLess": "Show Less",
   "yourRating": "Your Rating",
+  "addNoteTitle": "Add Notes for",
   "editNoteTitle": "Edit Notes for",
   "cancel": "Cancel",
   "saveNotes": "Save Notes",
@@ -48,5 +50,12 @@
   "addedToFavorites": "Added to favorites",
   "removedFromFavorites": "Removed from favorites",
   "hasBeenUpdated": "has been updated",
-  "notedUpdated": "Notes updated"
+  "notedSaved": "Notes saved",
+  "noResults": "No movies found matching",
+  "errorLoadMovies": "Error loading movies",
+  "noResultsFor": "No results for",
+  "yourNotesPlaceholder": "Write your thoughts about this movie...",
+  "noteRated": "Note rated",
+  "deleteNoteTitle": "Delete note?",
+  "deleteNoteMessage": "This will remove your note and rating permanently."
 }

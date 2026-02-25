@@ -9,6 +9,7 @@
   "notes": "Anotações",
   "withNotes": "Com anotações",
   "rating": "Avaliação",
+  "deleteNotes": "Deletar Anotação",
   "addNotes": "Adicionar Anotações",
   "editNotes": "Editar Anotações",
   "yourNotes": "Suas Anotações",
@@ -39,6 +40,7 @@
   "readMore": "Ler mais",
   "showLess": "Mostrar menos",
   "yourRating": "Sua Avaliação",
+  "addNoteTitle": "Adicionar Anotações para",
   "editNoteTitle": "Editar Anotações para",
   "cancel": "Cancelar",
   "saveNotes": "Salvar Anotações",
@@ -48,5 +50,12 @@
   "addedToFavorites": "Adicionado aos favoritos",
   "removedFromFavorites": "Removido dos favoritos",
   "hasBeenUpdated": "foi atualizado",
-  "notedUpdated": "Anotações atualizadas"
+  "notedSaved": "Anotações salvas",
+  "noResults": "Nenhum filme encontrado correspondendo a",
+  "errorLoadMovies": "Erro ao carregar filmes",
+  "noResultsFor": "Nenhum resultado para",
+  "yourNotesPlaceholder": "Escreva seus pensamentos sobre este filme...",
+  "noteRated": "Não classificado",
+  "deleteNoteTitle": "Deletar nota?",
+  "deleteNoteMessage": "Isso removerá sua nota e avaliação permanentemente."
 }

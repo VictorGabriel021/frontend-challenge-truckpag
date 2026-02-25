@@ -13,5 +13,5 @@ export const showToast = (
     pauseOnHover: true,
     pauseOnFocusLoss: true,
     type,
-    theme: "light",
+    theme: "dark",
   });

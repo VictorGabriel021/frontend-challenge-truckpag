@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { Movie } from "./movie.model";
+import { Movie } from "../movie.model";
 
 import { fetchMovies } from "@/services/ghibliService";
 
